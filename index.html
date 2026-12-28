@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tako, um browser leve para Windows</title>
+<meta name="description" content="Tako é um browser para Windows com bloqueio de anúncios, separadores que poupam memória, modo anónimo e suporte para extensões.">
+<link rel="icon" href="tako.png">
+<meta name="theme-color" content="#0560dc">
+<meta property="og:title" content="Tako, um browser leve para Windows">
+<meta property="og:description" content="Bloqueia anúncios, poupa memória e muda de cara como quiseres.">
+<meta property="og:image" content="https://takobrowser.github.io/tako-site/tako.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafbfd;--ink:#141c30;--soft:#545d75;--line:#d9deea;--blue:#0560dc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1c1d;--ink:#ececee;--soft:#a8a8ae;--line:#3a3a3e;--blue:#4d9bff;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+.w{max-width:1040px;margin:auto;padding:0 24px}
+h1,h2,.brand{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;line-height:1.08;letter-spacing:-.015em}
+h1{font-size:clamp(2.6rem,6.5vw,4.6rem);max-width:13ch}
+h2{font-size:2rem}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header{display:flex;gap:28px;align-items:center;padding-top:22px;padding-bottom:22px}
+.brand{display:flex;gap:10px;align-items:center;font-size:1.4rem;font-weight:700;margin-right:auto}
+header a{color:var(--ink);text-decoration:none}header a:hover{text-decoration:underline}
+.hero{padding-top:56px;padding-bottom:40px}
+.hero p{max-width:52ch;font-size:1.15rem;color:var(--soft);margin:20px 0 28px}
+.get{display:inline-block;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;padding:13px 26px;border-radius:6px}
+@media(prefers-color-scheme:dark){.get{color:#06101f}}
+.hero small{display:block;margin-top:10px;color:var(--soft)}
+.win{--b:#1c1c1d;--p:#1f1f23;--f:#39393b;--a:#0670ff;--t:#ececee;--d:#98989e;background:var(--b);color:var(--t);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+.tabs,.url{background:var(--p);display:flex;align-items:center;gap:10px;padding:8px 12px}
+.tabs span{padding:4px 14px;border-radius:6px;color:var(--d);white-space:nowrap}.tabs span:first-child{background:var(--f);color:var(--t)}
+.url div{flex:1;background:var(--f);color:var(--d);border-radius:20px;padding:6px 16px}
+.page{text-align:center;padding:52px 16px 60px}
+.page img{width:76px}
+.clock{font-size:4rem;font-weight:300;line-height:1.2}
+.search{max-width:420px;margin:12px auto 26px;background:var(--f);color:var(--d);border-radius:24px;padding:11px 20px;text-align:left}
+.sites{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;color:var(--d)}
+.sites b{display:block;width:46px;height:46px;line-height:46px;margin:0 auto 6px;border-radius:50%;background:var(--f);color:var(--a)}
+.url input{flex:1;min-width:0;background:var(--f);color:var(--t);border:0;border-radius:20px;padding:7px 16px;font:inherit}.url input::placeholder{color:var(--d)}
+.url i{font-style:normal;color:var(--d);font-size:18px}
+.goes{background:var(--p);color:var(--d);padding:0 16px 8px;overflow-wrap:anywhere;min-height:30px}
+.try{margin-top:10px;color:var(--soft)}.try code{font:inherit;font-weight:600;color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:16px 0;max-width:720px}summary{cursor:pointer;font-weight:600}details p{margin-top:8px;color:var(--soft)}
+.faq{margin-top:24px;border-top:1px solid var(--line);max-width:720px}
+.hash{font-size:.85rem;color:var(--soft);overflow-wrap:anywhere;margin-top:12px}
+.themes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;color:var(--soft)}
+.themes button{font:inherit;font-size:.9rem;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 12px}
+.themes button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+section{padding-top:88px}
+dl{margin-top:28px;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px 40px;padding:22px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}dd{color:var(--soft);max-width:62ch}
+table{width:100%;max-width:560px;border-collapse:collapse;margin-top:24px}
+td{padding:9px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right}
+kbd{font:600 .85rem "Segoe UI",sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:2px 8px;white-space:nowrap}
+ol{margin:22px 0 28px;padding-left:22px;max-width:62ch}li{margin-bottom:10px}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 48px;color:var(--soft);font-size:.95rem}
+@media(max-width:640px){dl div{grid-template-columns:1fr}header a:not(.brand){display:none}.tabs span:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header class="w">
+  <a class="brand" href="#"><img src="tako.png" alt="" width="34" height="34">Tako</a>
+  <a href="#funcoes">O que faz</a><a href="#atalhos">Atalhos</a><a href="#privacidade">Privacidade</a><a href="#instalar">Instalar</a>
+</header>
+<main>
+<div class="w hero">
+  <h1>Um browser leve, feito para o Windows.</h1>
+  <p>O Tako bloqueia anúncios, adormece os separadores parados para poupar memória e deixa-te mudar quase tudo no aspeto.</p>
+  <a class="get" href="Tako.zip" download>Descarregar o Tako</a>
+  <small>Um ficheiro de 22 MB para Windows 10 e 11, 64 bits.</small>
+</div>
+<div class="w">
+  <div class="win" id="win" role="group" aria-label="Demonstração da janela do Tako">
+    <div class="tabs"><span>Novo separador</span><span>Wikipédia</span><span>GitHub</span><span>+</span></div>
+    <div class="url"><i aria-hidden="true">‹</i><i aria-hidden="true">›</i><i aria-hidden="true">↻</i><input id="bar" aria-label="Experimenta a barra de endereço" placeholder="Pesquisa ou escreve um endereço" autocomplete="off" spellcheck="false"></div>
+    <div class="goes" id="goes" aria-live="polite"></div>
+    <div class="page">
+      <img src="tako.png" alt="">
+      <div class="clock" id="clock">14:30</div>
+      <div class="search">Pesquisar na web</div>
+      <div class="sites"><span><b>Y</b>YouTube</span><span><b>R</b>Roblox</span><span><b>G</b>GitHub</span><span><b>W</b>Wikipedia</span></div>
+    </div>
+  </div>
+  <p class="try">Experimenta escrever na barra: <code>y lofi</code>, <code>w polvo</code> ou <code>=12*7</code>.</p>
+  <div class="themes" id="themes">Experimenta um tema:</div>
+</div>
+<section class="w" id="funcoes">
+  <h2>O que faz</h2>
+  <dl>
+    <div><dt>Menos anúncios</dt><dd>O Tako instala o uBlock Origin Lite na primeira abertura para bloquear anúncios e rastreadores. Podes juntar a tua própria lista de domínios.</dd></div>
+    <div><dt>Separadores que descansam</dt><dd>Os separadores parados são suspensos. Os que têm texto por enviar ou som a tocar não são fechados.</dd></div>
+    <div><dt>Modo anónimo</dt><dd>Usa um perfil temporário, que o Tako apaga quando fechas a janela. Não te torna invisível para os sites nem para o teu fornecedor de internet.</dd></div>
+    <div><dt>Palavras-passe</dt><dd>Ficam cifradas no teu PC. O gestor abre com o Windows Hello.</dd></div>
+    <div><dt>Extensões</dt><dd>Instala extensões a partir da Chrome Web Store. O Tako procura atualizações uma vez por dia.</dd></div>
+    <div><dt>Pesquisa no que já viste</dt><dd>Escreve <kbd>t</kbd> e um espaço para procurar no texto das páginas que visitaste. Fica guardado só no teu PC e podes desligar.</dd></div>
+    <div><dt>Transferências</dt><dd>Pausa e retoma no próprio browser, ou usa o <a href="https://github.com/FortoGraphy/prism-download-manager">Prism Download Manager</a>, que já vem incluído. Se um site exigir sessão iniciada, desliga-o nas Definições.</dd></div>
+    <div><dt>Mudar de browser</dt><dd>Importa marcadores do Chrome, Edge, Brave e Opera, e palavras-passe a partir de um ficheiro CSV.</dd></div>
+  </dl>
+</section>
+<section class="w" id="privacidade">
+  <h2>Os teus dados</h2>
+  <dl>
+    <div><dt>No teu PC</dt><dd>Histórico, marcadores, definições e o índice de pesquisa ficam guardados no computador.</dd></div>
+    <div><dt>O que sai</dt><dd>Com as sugestões ligadas, o que escreves na barra é enviado ao DuckDuckGo. O Tako descarrega o uBlock Origin Lite, a lista EasyList e verifica se há versão nova. Os sites e o motor de pesquisa que usas recebem o habitual de qualquer browser.</dd></div>
+    <div><dt>O que podes desligar</dt><dd>As sugestões e o índice das páginas visitadas desligam-se nas Definições. O histórico apaga-se quando quiseres.</dd></div>
+  </dl>
+</section>
+<section class="w" id="atalhos">
+  <h2>Atalhos de teclado</h2>
+  <table>
+    <tr><td>Novo separador</td><td><kbd>Ctrl + T</kbd></td></tr>
+    <tr><td>Reabrir o último fechado</td><td><kbd>Ctrl + Shift + T</kbd></td></tr>
+    <tr><td>Janela anónima</td><td><kbd>Ctrl + Shift + N</kbd></td></tr>
+    <tr><td>Silenciar separador</td><td><kbd>Ctrl + M</kbd></td></tr>
+    <tr><td>Capturar a página</td><td><kbd>Ctrl + Shift + S</kbd></td></tr>
+    <tr><td>Preencher palavra-passe</td><td><kbd>Ctrl + Shift + L</kbd></td></tr>
+  </table>
+</section>
+<section class="w" id="instalar">
+  <h2>Instalar</h2>
+  <ol>
+    <li>Descarrega o ficheiro e extrai a pasta toda.</li>
+    <li>Abre o <strong>Tako.exe</strong>. O Tako pergunta se o queres instalar; se disseres que sim, cria atalhos no ambiente de trabalho e no menu Iniciar.</li>
+    <li>Se o instalaste, abre-o pelo atalho e apaga a pasta transferida.</li>
+    <li>Se o Windows mostrar um aviso, confirma que o ficheiro veio deste site antes de o abrires.</li>
+  </ol>
+  <p>O Tako usa o WebView2 da Microsoft, que já vem na maioria dos PCs com Windows 10 e 11.</p>
+  <p style="margin-top:24px"><a class="get" href="Tako.zip" download>Descarregar o Tako</a></p>
+  <p class="hash">SHA-256 do Tako.zip: ed1bbd170df07cf42b22c92c0f2c29a07bbab7a8dfcd451e6663d31669e701b5</p>
+</section>
+<section class="w" id="perguntas">
+  <h2>Perguntas</h2>
+  <div class="faq">
+    <details><summary>Porque é que o Windows mostra um aviso?</summary><p>O Tako não tem assinatura digital paga, por isso o Windows ainda não reconhece o programa.</p></details>
+    <details><summary>Funciona em Mac, Linux ou no telemóvel?</summary><p>Não. O Tako é só para Windows.</p></details>
+    <details><summary>Os sites funcionam como no Edge?</summary><p>As páginas são desenhadas pelo WebView2, o mesmo motor do Edge.</p></details>
+    <details><summary>Como atualizo o Tako?</summary><p>Fecha o Tako, descarrega a versão nova e abre o Tako.exe uma vez. Os teus dados ficam guardados à parte.</p></details>
+    <details><summary>Preciso de uma conta?</summary><p>Não para navegar. O gestor de palavras-passe abre com o Windows Hello (PIN, impressão digital ou rosto).</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="w">© Tako. Todos os direitos reservados. As marcas referidas pertencem aos respetivos donos. Contacto: <a href="mailto:takobrowser@gmail.com">takobrowser@gmail.com</a></div></footer>
+<script>
+const T={Tako:'1c1c1d 1f1f23 39393b 0670ff ececee 98989e',Preto:'000000 0a0a0c 1c1c20 3e8cff f0f0f2 808088',Grafite:'1c1d20 26272b 383a3f 00b894 ecedf0 9699a0',Roxo:'180e28 24163c 38245a 9b5dff f0eafc a08ec0',Claro:'fafbfd e8ecf4 ffffff 0670ff 141c30 6c768c'};
+const win=document.getElementById('win'),box=document.getElementById('themes');
+for(const n in T){const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',n==='Tako');
+b.onclick=()=>{T[n].split(' ').forEach((c,i)=>win.style.setProperty('--'+'bpfatd'[i],'#'+c));box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};box.append(b)}
+const tick=()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,10000);
+
+const K={g:'Google',y:'YouTube',w:'Wikipédia',gh:'GitHub',m:'Google Maps',r:'Reddit',a:'Amazon',tr:'Google Tradutor',t:'as páginas que já visitaste'};
+const goes=document.getElementById('goes');
+document.getElementById('bar').oninput=e=>{const v=e.target.value.trim(),m=v.match(/^(\S+) (.+)/);let o='';
+if(v[0]==='='){const x=v.slice(1);if(/^[\d+\-*/(). ]+$/.test(x))try{const r=Function('return '+x)();if(isFinite(r))o='Resultado: '+r}catch{}}
+else if(m&&Object.hasOwn(K,m[1]))o='Procura “'+m[2]+'” em '+(m[1]==='t'?K.t:K[m[1]]);
+else if(v)o=v.includes('.')&&!v.includes(' ')?'Abre https://'+v:'Pesquisa “'+v+'” no teu motor de pesquisa';
+goes.textContent=o};
+</script>
+</body>
+</html>
