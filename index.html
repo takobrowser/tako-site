@@ -6,19 +6,20 @@
 <title>Tako, um browser leve para Windows</title>
 <meta name="description" content="Tako é um browser para Windows com bloqueio de anúncios, separadores que poupam memória, modo anónimo e suporte para extensões.">
 <link rel="icon" href="tako.png">
-<meta name="theme-color" content="#1c1c1d">
+<meta name="theme-color" content="#0560dc">
 <meta property="og:title" content="Tako, um browser leve para Windows">
 <meta property="og:description" content="Bloqueia anúncios, poupa memória e muda de cara como quiseres.">
-<meta property="og:image" content="https://takobrowser.github.io/tako-site/tako.png">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<meta property="og:image" content="tako.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1c1c1d;--ink:#ececee;--soft:#a8a8ae;--line:#3a3a3e;--blue:#4d9bff;color-scheme:dark}
+:root{--bg:#fafbfd;--ink:#141c30;--soft:#545d75;--line:#d9deea;--blue:#0560dc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1c1d;--ink:#ececee;--soft:#a8a8ae;--line:#3a3a3e;--blue:#4d9bff;color-scheme:dark}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
-.w{max-width:1040px;margin:auto;padding-left:24px;padding-right:24px}
-h1,h2,.brand{font-family:Fraunces,Georgia,serif;line-height:1.08;letter-spacing:-.015em}
+.w{max-width:1040px;margin:auto;padding:0 24px}
+h1,h2,.brand{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;line-height:1.08;letter-spacing:-.015em}
 h1{font-size:clamp(2.6rem,6.5vw,4.6rem);max-width:13ch}
 h2{font-size:2rem}
 a{color:var(--blue);text-underline-offset:3px}
@@ -28,27 +29,22 @@ header{display:flex;gap:28px;align-items:center;padding-top:22px;padding-bottom:
 header a{color:var(--ink);text-decoration:none}header a:hover{text-decoration:underline}
 .hero{padding-top:56px;padding-bottom:40px}
 .hero p{max-width:52ch;font-size:1.15rem;color:var(--soft);margin:20px 0 28px}
-.get{display:inline-block;background:var(--blue);color:#06101f;font-weight:600;text-decoration:none;padding:13px 26px;border-radius:6px}
-
+.get{display:inline-block;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;padding:13px 26px;border-radius:6px}
+@media(prefers-color-scheme:dark){.get{color:#06101f}}
 .hero small{display:block;margin-top:10px;color:var(--soft)}
-.win{--b:#131418;--p:#1e1f25;--f:#2a2c37;--a:#4d8dff;--t:#ececf0;--d:#9a9ca8;background:var(--b);color:var(--t);border:1px solid var(--line);border-radius:10px;overflow:hidden;font:13px/1.4 "Segoe UI",system-ui,sans-serif}
-.ic{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
-.strip{display:flex;align-items:flex-end;gap:4px;padding:6px 8px 0}
-.tab{display:flex;align-items:center;gap:7px;width:140px;min-width:0;padding:7px 9px;border-radius:8px 8px 0 0}.tab.on{background:var(--p)}
-.tab em{flex:1;font-style:normal;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tab .ic{width:14px;height:14px}
-.plus{margin:0 0 8px 8px}.wc{display:flex;gap:26px;margin-left:auto;align-self:center;padding-right:6px}
-.bar{display:flex;align-items:center;gap:17px;background:var(--p);padding:7px 14px;border-bottom:1px solid var(--f)}
-.bar label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:var(--f);color:var(--d);border-radius:8px;padding:0 12px}
-.bar input{flex:1;min-width:0;background:none;border:0;color:var(--t);padding:7px 0;font:inherit}.bar input::placeholder{color:var(--d)}
-.bar label:focus-within{box-shadow:0 0 0 2px var(--a)}.bar input:focus-visible{outline:0}
-.off{opacity:.35}.ub{fill:#a11d24;stroke:#a11d24}.sh{color:var(--a)}
-.page{position:relative;text-align:center;min-height:470px;padding:100px 16px 90px}
-.page img{width:78px;height:auto}
-.clock{font-size:clamp(3rem,7vw,4.200rem);font-weight:300;line-height:1.2;margin-top:8px;font-variant-numeric:tabular-nums}
-.day{color:var(--d)}
-.search{display:flex;align-items:center;gap:20px;max-width:563px;margin:24px auto 0;background:var(--f);color:var(--d);border:2px solid var(--a);border-radius:12px;padding:15px 20px;text-align:left}.search .ic{color:var(--a)}
-.goes{position:absolute;top:0;left:0;right:0;background:var(--p);color:var(--t);padding:10px 16px;overflow-wrap:anywhere}.goes:empty{display:none}
-.corner{position:absolute;right:24px;bottom:18px;display:flex;gap:26px;color:var(--d)}
+.win{--b:#1c1c1d;--p:#1f1f23;--f:#39393b;--a:#0670ff;--t:#ececee;--d:#98989e;background:var(--b);color:var(--t);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+.tabs,.url{background:var(--p);display:flex;align-items:center;gap:10px;padding:8px 12px}
+.tabs span{padding:4px 14px;border-radius:6px;color:var(--d);white-space:nowrap}.tabs span:first-child{background:var(--f);color:var(--t)}
+.url div{flex:1;background:var(--f);color:var(--d);border-radius:20px;padding:6px 16px}
+.page{text-align:center;padding:52px 16px 60px}
+.page img{width:76px}
+.clock{font-size:4rem;font-weight:300;line-height:1.2}
+.search{max-width:420px;margin:12px auto 26px;background:var(--f);color:var(--d);border-radius:24px;padding:11px 20px;text-align:left}
+.sites{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;color:var(--d)}
+.sites b{display:block;width:46px;height:46px;line-height:46px;margin:0 auto 6px;border-radius:50%;background:var(--f);color:var(--a)}
+.url input{flex:1;min-width:0;background:var(--f);color:var(--t);border:0;border-radius:20px;padding:7px 16px;font:inherit}.url input::placeholder{color:var(--d)}
+.url i{font-style:normal;color:var(--d);font-size:18px}
+.goes{background:var(--p);color:var(--d);padding:0 16px 8px;overflow-wrap:anywhere;min-height:30px}
 .try{margin-top:10px;color:var(--soft)}.try code{font:inherit;font-weight:600;color:var(--ink)}
 details{border-bottom:1px solid var(--line);padding:16px 0;max-width:720px}summary{cursor:pointer;font-weight:600}details p{margin-top:8px;color:var(--soft)}
 .faq{margin-top:24px;border-top:1px solid var(--line);max-width:720px}
@@ -65,49 +61,34 @@ td{padding:9px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:ri
 kbd{font:600 .85rem "Segoe UI",sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:2px 8px;white-space:nowrap}
 ol{margin:22px 0 28px;padding-left:22px;max-width:62ch}li{margin-bottom:10px}
 footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 48px;color:var(--soft);font-size:.95rem}
-@media(max-width:640px){dl div{grid-template-columns:1fr}header a:not(.brand){display:none}.bar .x,.wc{display:none}.bar{gap:11px;padding:7px 10px}.page{min-height:400px;padding-top:70px}}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
-.logo{width:clamp(200px,28vw,320px);height:auto}
-.by{color:var(--soft);font:italic 500 1.15rem Fraunces,Georgia,serif;margin-bottom:14px}
-.flag{flex:none;width:36px;height:24px;border-radius:3px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.logo{order:-1;width:180px}}
-@media(max-width:640px){header a:not(.brand){display:none}}
-h1,h2,.brand{font-weight:500}
-.flag{position:absolute;top:22px;right:24px}
-@media(max-width:1180px){header{padding-right:84px}}
+@media(max-width:640px){dl div{grid-template-columns:1fr}header a:not(.brand){display:none}.tabs span:nth-child(3){display:none}}
+.mem{max-width:720px}.mem th,.mem td{padding:12px 0 12px 16px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}.mem td{white-space:nowrap}.mem thead th{color:var(--soft);font-size:.9rem}.mem tr>:first-child{text-align:left;padding-left:0}.mem td:nth-child(2),.mem thead th:nth-child(2){color:var(--blue);font-weight:600}
+.note{margin-top:14px;max-width:62ch;color:var(--soft);font-size:.95rem}
+@media(max-width:640px){.mem{font-size:.85rem}.mem th,.mem td{padding-left:8px}.mem thead th{font-size:.8rem}}
 </style>
 </head>
 <body>
 <header class="w">
   <a class="brand" href="#"><img src="tako.png" alt="" width="34" height="34">Tako</a>
-  <a href="#funcoes">O que faz</a><a href="#atalhos">Atalhos</a><a href="#privacidade">Privacidade</a><a href="#instalar">Instalar</a>
-  <svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandeira de Portugal"><path fill="#046a38" d="M0 0h12v20H0z"/><path fill="#da291c" d="M12 0h18v20H12z"/><circle cx="12" cy="10" r="4.6" fill="#ffe900"/><path fill="#da291c" d="M9.4 6.8h5.2v4a2.6 2.6 0 0 1-5.2 0z"/><path fill="#fff" d="M10.6 8h2.8v2.7a1.4 1.4 0 0 1-2.8 0z"/></svg>
+  <a href="#funcoes">O que faz</a><a href="#memoria">Memória</a><a href="#atalhos">Atalhos</a><a href="#privacidade">Privacidade</a><a href="#instalar">Instalar</a>
 </header>
 <main>
 <div class="w hero">
-  <div>
-  <p class="by">Feito por um português</p>
   <h1>Um browser leve, feito para o Windows.</h1>
   <p>O Tako bloqueia anúncios, adormece os separadores parados para poupar memória e deixa-te mudar quase tudo no aspeto.</p>
   <a class="get" href="Tako.exe" download>Descarregar o Tako</a>
-  <small>Um ficheiro de 918 KB para Windows 10 e 11, 64 bits.</small>
-  </div>
-  <img class="logo" src="tako.png" alt="Logótipo do Tako">
+  <small>Um ficheiro de 928 KB para Windows 10 e 11, 64 bits.</small>
 </div>
 <div class="w">
   <div class="win" id="win" role="group" aria-label="Demonstração da janela do Tako">
-    <div class="strip" aria-hidden="true"><span class="tab"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><em>Novo separador</em><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span><span class="tab on"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><em>Novo separador</em><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span><svg class="ic plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="wc"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v11H5zM8 8V5h11v11h-3"/></svg><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></span></div>
-    <div class="bar"><svg class="ic off" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><svg class="ic off x" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M19 3v5h-5"/></svg><svg class="ic x" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9v11h12V9"/></svg><svg class="ic x" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>
-      <label><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg><input id="bar" aria-label="Experimenta a barra de endereço" placeholder="Pesquisar ou escrever um endereço" autocomplete="off" spellcheck="false"></label>
-      <svg class="ic x" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 6 6"/></svg><svg class="ic x" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.500" cy="14" r="2.500"/><circle cx="15.500" cy="14" r="2.500"/></svg><svg class="ic ub x" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/><path d="M8 11h8" style="stroke:#fff"/></svg><svg class="ic sh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10V6z"/></svg><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><svg class="ic x" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.800 6.300.7-4.700 4.300 1.300 6.200L12 16.800 6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.1M12 12h.1M19 12h.1" style="stroke-width:3"/></svg>
-    </div>
+    <div class="tabs"><span>Novo separador</span><span>Wikipédia</span><span>GitHub</span><span>+</span></div>
+    <div class="url"><i aria-hidden="true">‹</i><i aria-hidden="true">›</i><i aria-hidden="true">↻</i><input id="bar" aria-label="Experimenta a barra de endereço" placeholder="Pesquisa ou escreve um endereço" autocomplete="off" spellcheck="false"></div>
+    <div class="goes" id="goes" aria-live="polite"></div>
     <div class="page">
-      <div class="goes" id="goes" aria-live="polite"></div>
       <img src="tako.png" alt="">
-      <div class="clock" id="clock">00:36:55</div>
-      <div class="day" id="day">Boa noite · terça-feira, 29 de dezembro</div>
-      <div class="search" aria-hidden="true"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg><span>Pesquisar ou escrever um endereço</span></div>
-      <div class="corner" aria-hidden="true"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+      <div class="clock" id="clock">14:30</div>
+      <div class="search">Pesquisar na web</div>
+      <div class="sites"><span><b>Y</b>YouTube</span><span><b>R</b>Roblox</span><span><b>G</b>GitHub</span><span><b>W</b>Wikipedia</span></div>
     </div>
   </div>
   <p class="try">Experimenta escrever na barra: <code>y lofi</code>, <code>w polvo</code> ou <code>=12*7</code>.</p>
@@ -125,6 +106,19 @@ h1,h2,.brand{font-weight:500}
     <div><dt>Transferências</dt><dd>Pausa e retoma no próprio browser, ou usa o <a href="https://github.com/FortoGraphy/prism-download-manager">Prism Download Manager</a>, que podes instalar à parte. Se um site exigir sessão iniciada, desliga-o nas Definições.</dd></div>
     <div><dt>Mudar de browser</dt><dd>Importa marcadores do Chrome, Edge, Brave e Opera, e palavras-passe a partir de um ficheiro CSV.</dd></div>
   </dl>
+</section>
+<section class="w" id="memoria">
+  <h2>Memória usada</h2>
+  <p class="note">Em MB. Quanto menos, melhor.</p>
+  <table class="mem">
+    <thead><tr><th scope="col">Situação</th><th scope="col">Tako</th><th scope="col">Brave</th><th scope="col">Chrome</th><th scope="col">Edge</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1 separador (Wikipédia)</th><td>127</td><td>164</td><td>173</td><td>147</td></tr>
+      <tr><th scope="row">5 do YouTube, vídeos parados</th><td>537</td><td>1077</td><td>1242</td><td>1539</td></tr>
+      <tr><th scope="row">5 do YouTube, vídeos a dar</th><td>1544</td><td>1862</td><td>1625</td><td>1470</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Medido a 30 de dezembro de 2026 num PC com Windows 11 e 16 GB de RAM, uma medição por situação, 90 segundos depois de abrir. O Brave com vídeos a dar foi medido numa segunda passagem. Cada browser com um perfil novo; o Tako instala o uBlock Origin Lite e o Brave tem bloqueador próprio. Brave 159.1.101.68, Chrome 159.0.8154.113, Edge 159.0.4402.78. Os valores mudam com o PC, os sites e as versões.</p>
 </section>
 <section class="w" id="privacidade">
   <h2>Os teus dados</h2>
@@ -155,7 +149,7 @@ h1,h2,.brand{font-weight:500}
   </ol>
   <p>O Tako usa o WebView2 da Microsoft, que já vem na maioria dos PCs com Windows 10 e 11.</p>
   <p style="margin-top:24px"><a class="get" href="Tako.exe" download>Descarregar o Tako</a></p>
-  <p class="hash">SHA-256 do Tako.exe: 4812cc0631ef42d91a8e5aefbf8f996a1f2bb924eb2cb0cf49b17a40cb7f3695</p>
+  <p class="hash">SHA-256 do Tako.exe: d21cc965acc8e36b98d8e0bb588157aaa786b70b5f8492f46c9d03fd275de355</p>
 </section>
 <section class="w" id="perguntas">
   <h2>Perguntas</h2>
@@ -168,14 +162,13 @@ h1,h2,.brand{font-weight:500}
   </div>
 </section>
 </main>
-<footer><div class="w">© Tako. Todos os direitos reservados. As marcas referidas pertencem aos respetivos donos. Contacto: <a href="mailto:takobrowser@gmail.com">takobrowser@gmail.com</a></div></footer>
+<footer><div class="w">© Tako. Todos os direitos reservados. As marcas referidas pertencem aos respetivos donos.</div></footer>
 <script>
-const T={Tako:'131418 1e1f25 2a2c37 4d8dff ececf0 9a9ca8',Preto:'000000 0a0a0c 1c1c20 3e8cff f0f0f2 808088',Grafite:'1c1d20 26272b 383a3f 00b894 ecedf0 9699a0',Roxo:'180e28 24163c 38245a 9b5dff f0eafc a08ec0',Claro:'fafbfd e8ecf4 ffffff 0670ff 141c30 6c768c'};
+const T={Tako:'1c1c1d 1f1f23 39393b 0670ff ececee 98989e',Preto:'000000 0a0a0c 1c1c20 3e8cff f0f0f2 808088',Grafite:'1c1d20 26272b 383a3f 00b894 ecedf0 9699a0',Roxo:'180e28 24163c 38245a 9b5dff f0eafc a08ec0',Claro:'fafbfd e8ecf4 ffffff 0670ff 141c30 6c768c'};
 const win=document.getElementById('win'),box=document.getElementById('themes');
 for(const n in T){const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',n==='Tako');
 b.onclick=()=>{T[n].split(' ').forEach((c,i)=>win.style.setProperty('--'+'bpfatd'[i],'#'+c));box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};box.append(b)}
-const tick=()=>{const n=new Date(),h=n.getHours();document.getElementById('clock').textContent=n.toLocaleTimeString('pt-PT');
-document.getElementById('day').textContent=(h<6||h>=20?'Boa noite':h<13?'Bom dia':'Boa tarde')+' · '+n.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})};tick();setInterval(tick,1000);
+const tick=()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,10000);
 
 const K={g:'Google',y:'YouTube',w:'Wikipédia',gh:'GitHub',m:'Google Maps',r:'Reddit',a:'Amazon',tr:'Google Tradutor',t:'as páginas que já visitaste'};
 const goes=document.getElementById('goes');
